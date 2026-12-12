@@ -1,11 +1,11 @@
 # Warhammer 40K Beginner's Lore Guide (CSE 134B HW6)
  
-A beginner-friendly guide to the lore of Warhammer 40,000, built with **Eleventy**.
+A starter's guide to the lore of Warhammer 40,000, built with **Eleventy**.
  
-- **Deployed site:** TODO-URL/
-- **Collection index:** TODO-URL/factions/
-- **Web Component page:** TODO-URL/factions/orks/ (the component is on every faction page)
- 
+- **Deployed site:** https://playful-fenglisu-67b917.netlify.app/
+- **Collection index:** https://playful-fenglisu-67b917.netlify.app/factions/
+- **Web Component page:** https://playful-fenglisu-67b917.netlify.app/factions/space-marines/
+
 ## Build and Preview
  
 Tested with **Node v26.15.0**.
@@ -39,24 +39,27 @@ Tested with **Node v26.15.0**.
  
 **Contact:** `/contact/` is one form that works with plain HTML validation. With JavaScript on, `form.js` adds a live error list and a character counter. This replaces the separate no-JS and with-JS pages from HW4.
  
-**Experiments:** `/experiments/` is a clearly labeled page for earlier demos that aren't part of the guide: the HW5 vox component, audio, video, canvas, template, MathML, and SVG. Each one explains what it demonstrates. Unrelated exercises from earlier homework were removed.
+**Experiments:** `/experiments/` is a clearly labeled page for earlier demos that aren't part of the guide: the past HW of vox component, audio, video, canvas, template, MathML, and SVG. Each one explains what it demonstrates. Unrelated exercises from earlier homework were removed.
  
 ## Rebuild Checks
  
 ### Part 1: Shared layout
 `src/_includes/header.html` and `src/_includes/footer.html` are included by `src/_includes/layouts/base.njk`, which every page uses. Editing the footer text and rebuilding changes it on every page:
-- TODO-URL/
-- TODO-URL/factions/
-- TODO-URL/factions/orks/
-- TODO-URL/contact/
-- TODO-URL/experiments/
+markdown
+- https://playful-fenglisu-67b917.netlify.app/
+- https://playful-fenglisu-67b917.netlify.app/factions/
+- https://playful-fenglisu-67b917.netlify.app/factions/space-marines/
+- https://playful-fenglisu-67b917.netlify.app/factions/orks/
+- https://playful-fenglisu-67b917.netlify.app/factions/necrons/
+- https://playful-fenglisu-67b917.netlify.app/contact/
+- https://playful-fenglisu-67b917.netlify.app/experiments/
  
 ### Part 2: Collection
 **Source:** `src/factions/*.md`. Each file has `title`, `summary`, `allegiance`, and `topic` in its front matter.
  
 I started with Space Marines and Orks, then added **Necrons** by creating `src/factions/necrons.md` only, without editing any template. After rebuilding, Necrons appeared on the index and got its own page:
-- Index: TODO-URL/factions/
-- New detail page: TODO-URL/factions/necrons/
+- Index: https://playful-fenglisu-67b917.netlify.app/factions/
+- New detail page: https://playful-fenglisu-67b917.netlify.app/factions/necrons/
  
 ---
  
@@ -68,9 +71,9 @@ I started with Space Marines and Orks, then added **Necrons** by creating `src/f
  
 **Task:** pick a faction, learn the basics, and find where to read more about it.
  
-**Route:** from the homepage, the visitor clicks **Factions** in the nav and lands on `/factions/`, which lists every faction with a summary. They click a faction, for example **Orks**, to open `/factions/orks/`. There they read *Who They Are*, *Why a Beginner Might Like Them*, and *Where to Start*. At the bottom is **Further Reading**, which lists live Wikipedia articles about that faction. They can press **Show more results** to see 6 instead of 3, then open any article.
+**Route:** from the homepage, the visitor clicks **Factions** in the nav and lands on `/factions/`, which lists every faction with a summary. They click a faction, for example **Orks**, to open `/factions/orks/`. There they read *Who They Are*, *Why a Beginner Might Like Them*, and *Where to Start*. At the bottom is **Further Reading**, which lists live Wikipedia articles about that faction. They can press **Show more results** to see 6 instead of 3, then clicking through to one of the articles.
  
-**Why the component is there:** it sits at the end of each faction guide, which is when a visitor has finished my short summary and wants more depth on that specific faction. Each page passes its own `topic` from front matter, so the results always match the faction being read. On the homepage it would have no faction to search for.
+**Why the component is there:** it sits at the end of each faction guide, which is when a visitor has finished my short summary and wants more depth on that specific faction. Each page passes its own `topic` from front matter, so the results always match the faction being read. On the homepage it would have no faction to search for therefore will not apply.
  
 **Files:** shared layout is `base.njk`, `header.html`, and `footer.html`. Page content is `src/factions/*.md` with the `faction.njk` template. The component is `src/faction-archive.js`, styled in `src/styles.css`.
  
@@ -134,12 +137,20 @@ Throwing sends HTTP errors to the same `catch` block as network failures. Either
  
 **Excerpt reviewed:** the page-control code at the bottom of `src/faction-archive.js` (`readCount`, `saveCount`, and the toggle click handler).
  
-![AI code review](docs/ai-review.png)
+![AI code review, part 1](docs/ai-review-1.png)
+![AI code review, part 2](docs/ai-review-2.png)
+![AI code review, part 3](docs/ai-review-3.png)
  
-**What the AI recommended:** TODO
+**What the AI recommended:** 
+
+It said the `readCount()`/`saveCount()` helpers and the `archive && toggle` guard already make the code easy to maintain. Its one improvement was to stop repeating the `"3"` and `"6"` strings: put them in named constants and add an `isExpanded()` helper, so the button label and the click handler read the same value and can't get out of sync. The reccomendation of const with a name is to also allows for future easier number expandion or limitation if needed.
  
-**Code that supports or contradicts it:** TODO
+**Code that supports or contradicts it:**
+ - *Supports:* `"6"` is hard-coded in both `updateToggle()` and the click handler in `src/faction-archive.js`. `"3"` also appears as the default in `load()`, and `count="3"` is in `src/_includes/layouts/faction.njk`. Changing the counts means editing four places, and the AI only saw two of them.
+- *Answers its open questions:* `archiveCounts = ["3", "6"]` is defined on line 1 of `faction-archive.js`, and `count` is in `observedAttributes`, so setting the attribute before `customElements.define` works. That's why the saved count is used on the first request.
+- *Contradicts:* the AI praised the `try/catch` in the storage helpers, but in my project it hid a real bug. I had left out `const countKey`, so `localStorage.setItem(countKey, ...)` threw a `ReferenceError`. The `catch` swallowed it, and the preference silently never saved. I only found it by running `localStorage.getItem("archive-count")` in the Console and getting `null`.
+
+**Decision:** 
+ Revise. I'd adopt the `isExpanded()` helper, but I'd reuse the existing `archiveCounts` array (`archiveCounts[0]` for fewer, `archiveCounts[1]` for more) instead of adding new `FEWER`/`MORE` constants, so the values are defined in only one place. I'd also log the caught error in `readCount()` (`console.warn(..., error)`), because silently returning `null` is what hid my `countKey` bug.
  
-**Decision (adopt / revise / reject) and why:** TODO
- 
-**What I'd test before changing it:** re-run the Show more → refresh check, and run `localStorage.getItem("archive-count")` in the Console to confirm the value is saved. Also re-run the blocked → retry check.
+**What I'd test before changing it:** On `/factions/orks/`, clear site data and confirm it shows 3 with "Show more results." Press the button, confirm 6 and "Show fewer results," refresh, and confirm it stays at 6. In the Console, run `localStorage.setItem("archive-count", "99")` and reload, and check that it falls back to 3. Then repeat the blocked → Try again check to make sure the error handling still works.
