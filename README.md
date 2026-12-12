@@ -45,7 +45,6 @@ Tested with **Node v26.15.0**.
  
 ### Part 1: Shared layout
 `src/_includes/header.html` and `src/_includes/footer.html` are included by `src/_includes/layouts/base.njk`, which every page uses. Editing the footer text and rebuilding changes it on every page:
-markdown
 - https://playful-fenglisu-67b917.netlify.app/
 - https://playful-fenglisu-67b917.netlify.app/factions/
 - https://playful-fenglisu-67b917.netlify.app/factions/space-marines/
@@ -71,9 +70,9 @@ I started with Space Marines and Orks, then added **Necrons** by creating `src/f
  
 **Task:** pick a faction, learn the basics, and find where to read more about it.
  
-**Route:** from the homepage, the visitor clicks **Factions** in the nav and lands on `/factions/`, which lists every faction with a summary. They click a faction, for example **Orks**, to open `/factions/orks/`. There they read *Who They Are*, *Why a Beginner Might Like Them*, and *Where to Start*. At the bottom is **Further Reading**, which lists live Wikipedia articles about that faction. They can press **Show more results** to see 6 instead of 3, then clicking through to one of the articles.
+**Route:** from the homepage, the visitor clicks **Factions** in the nav and lands on `/factions/`, which lists every faction with a summary. They click a faction, for example **Orks**, to open `/factions/orks/`. There they read *Who They Are*, *Why a Beginner Might Like Them*, and *Where to Start*. At the bottom is **Further Reading**, which lists live Wikipedia articles about that faction. They can press **Show more results** to see 6 instead of 3, then click through to one of the articles.
  
-**Why the component is there:** it sits at the end of each faction guide, which is when a visitor has finished my short summary and wants more depth on that specific faction. Each page passes its own `topic` from front matter, so the results always match the faction being read. On the homepage it would have no faction to search for therefore will not apply.
+**Why the component is there:** it sits at the end of each faction guide, which is when a visitor has finished my short summary and wants more depth on that specific faction. Each page passes its own `topic` from front matter, so the results always match the faction being read. On the homepage it would have no faction to search for so it wouldn't be useful there.
  
 **Files:** shared layout is `base.njk`, `header.html`, and `footer.html`. Page content is `src/factions/*.md` with the `faction.njk` template. The component is `src/faction-archive.js`, styled in `src/styles.css`.
  
@@ -143,7 +142,7 @@ Throwing sends HTTP errors to the same `catch` block as network failures. Either
  
 **What the AI recommended:** 
 
-It said the `readCount()`/`saveCount()` helpers and the `archive && toggle` guard already make the code easy to maintain. Its one improvement was to stop repeating the `"3"` and `"6"` strings: put them in named constants and add an `isExpanded()` helper, so the button label and the click handler read the same value and can't get out of sync. The reccomendation of const with a name is to also allows for future easier number expandion or limitation if needed.
+It said the `readCount()`/`saveCount()` helpers and the `archive && toggle` guard already make the code easy to maintain. Its one improvement was to stop repeating the `"3"` and `"6"` strings: put them in named constants and add an `isExpanded()` helper, so the button label and the click handler read the same value and can't get out of sync. The recommendation of const with a name is to allows for future easier number expansion or limitation if needed.
  
 **Code that supports or contradicts it:**
  - *Supports:* `"6"` is hard-coded in both `updateToggle()` and the click handler in `src/faction-archive.js`. `"3"` also appears as the default in `load()`, and `count="3"` is in `src/_includes/layouts/faction.njk`. Changing the counts means editing four places, and the AI only saw two of them.
