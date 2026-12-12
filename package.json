@@ -1,0 +1,17 @@
+{
+  "name": "cse134b-hw6",
+  "version": "1.0.0",
+  "description": "Warhammer 40K Beginner's Lore Guide built with Eleventy",
+  "main": "index.js",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "keywords": [],
+  "author": "Kevin Zheng",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

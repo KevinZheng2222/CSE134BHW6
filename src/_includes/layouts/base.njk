@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="author" content="Kevin Zheng">
+	<title>{{ title }} | Warhammer 40K Lore Guide</title>
+	<link rel="icon" href="/images/favicon.ico">
+	<link rel="stylesheet" href="/styles.css">
+	<script src="/theme.js"></script>
+	{% for s in scripts %}<script src="{{ s }}" defer></script>{% endfor %}
+</head>
+<body>
+	{% include "header.html" %}
+	<main>
+		{{ content | safe }}
+	</main>
+	{% include "footer.html" %}
+</body>
+</html>

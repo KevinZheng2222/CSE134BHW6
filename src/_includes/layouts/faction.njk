@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+---
+<p><a href="/factions/">&larr; Back to all factions</a></p>
+
+<article>
+	<p><strong>{{ allegiance }}</strong></p>
+	<h1>{{ title }}</h1>
+	<p>{{ summary }}</p>
+
+	{{ content | safe }}
+</article>
+
+<section id="archive">
+	<h2>Further Reading: {{ title }}</h2>
+	<p>Finished this guide and want more depth? These are the top encyclopedia articles about the {{ title }}, loaded live from Wikipedia.</p>
+	<button type="button" id="archive-count" hidden>Show more results</button>
+	<faction-archive topic="{{ topic }}" count="3">
+		<p class="archive-fallback"><a href="https://en.wikipedia.org/w/index.php?search={{ topic | urlencode }}">Search Wikipedia for {{ title }} articles</a></p>
+	</faction-archive>
+</section>

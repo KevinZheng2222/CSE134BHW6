@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+title: Contact
+permalink: /contact/
+scripts:
+  - /form.js
+---
+<h1>Contact</h1>
+<p>Have a lore question or a faction you want covered? Send a message.</p>
+
+<form class="contact-form" id="contact-form" action="https://httpbin.org/post" method="post">
+    <form-field>
+        <label for="name"> <strong>Name (required)</strong></label>
+            <p id="name-hint">1 to 100 characters.</p>
+            <input type="text" id="name" name="name" autocomplete="name" required minlength="1" maxlength="100" aria-describedby="name-hint">
+    </form-field>
+                
+     <form-field>
+        <label for="email"> <strong>Email (required)</strong></label>
+            <p id="email-hint">Example: name@example.com</p>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint">
+        </form-field>
+
+    <form-field>
+        <label for="comments"> <strong>Comments (required)</strong></label>
+            <p id="comments-hint">10 to 1,000 characters.</p>
+            <textarea id="comments" name="comments" rows="6" required minlength="10" maxlength="1000" aria-describedby="comments-hint"></textarea>
+        </form-field>
+            
+    <input type="hidden" name="possible_bot" value="true">
+     <input type="hidden" name="form-errors" id="form-errors" disabled>
+
+    <section id="error-area" aria-labelledby="error-title" hidden>
+        <h2 id="error-title">Errors to fix</h2>
+        <ul id="error-list" aria-live="polite"></ul>
+    </section>
+
+    <section id="info-area" aria-labelledby="info-title" hidden>
+        <h2 id="info-title">Comment length</h2>
+        <p id="comments-count"></p>
+    </section>
+
+    <button type="submit">Send message</button>
+</form>

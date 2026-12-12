@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+title: Factions
+permalink: /factions/
+---
+<h1>Faction Guides</h1>
+<p>Pick a faction to learn who they are, why a beginner might like them, and where to start.</p>
+
+<ul>
+	{% for faction in collections.factions %}
+	<li>
+		<h2><a href="{{ faction.url }}">{{ faction.data.title }}</a></h2>
+		<p><strong>{{ faction.data.allegiance }}</strong></p>
+		<p>{{ faction.data.summary }}</p>
+	</li>
+	{% endfor %}
+</ul>

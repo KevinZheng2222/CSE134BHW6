@@ -1,0 +1,6 @@
+{
+	"layout": "layouts/faction.njk",
+	"permalink": "/factions/{{ page.fileSlug }}/",
+	"tags": "factions",
+	"scripts": ["/faction-archive.js"]
+}

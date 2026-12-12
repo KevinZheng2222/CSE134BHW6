@@ -1,0 +1,86 @@
+---
+layout: layouts/base.njk
+title: Experiments
+permalink: /experiments/
+scripts:
+  - /vox-transmission.js
+  - /experiments.js
+---
+<h1>Experiments</h1>
+<p>Small demos of experimenting with HTMLs. They show techniques I learned and are <strong>not</strong> part of the main lore guide. For the guide, start at <a href="/">Home</a>.</p>
+
+<section>
+    <h2>Audio test</h2>
+    <p>What it demonstrates: Testing the native audio element with built-in controls.</p>
+    <p>Here is a well known audio clip.</p>
+    <audio controls>
+        <source src="/media/brother-i-am-pinned-here.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+</section>
+
+<section>
+    <h2>Video test</h2>
+    <p>What it demonstrates: Testing the native video element with built-in controls.</p>
+    <p>Here is another trailer clip from Games Workshop on their new season of their <a href="https://warhammertv.com/">Warhammer TV</a>.</p>
+    <video controls width="480">
+        <source src="/media/astartes-II-official-trailer-warhammer.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+</section>
+
+<section>
+    <h2>Canvas test</h2>
+    <p>What it demonstrates: JavaScript and the Canvas 2D API to draw a banner. </p>
+    <canvas id="banner" width="300" height="100">A gold banner reading WH40K.</canvas>
+</section>
+
+<section>
+    <h2>Template test</h2>
+    <p>What it demonstrates: The template element, which holds markup that stays hidden until JavaScript copies it into the page.</p>
+    <p>A hidden faction card layout, saved for future pages.</p>
+    <template id="faction-card">
+        <article>
+            <h2>Faction Name</h2>
+            <p>Short description of the faction.</p>
+        </article>
+    </template>
+</section>
+
+<section>
+    <h2>MathML</h2>
+    <p>What it demonstrates: Testing writing math formulas directly in HTML markup.</p>
+    <p>Einstein's mass-energy equivalence:</p>
+    <math>
+        <mi>E</mi>
+        <mo>=</mo>
+        <mi>m</mi>
+        <msup>
+            <mi>c</mi>
+            <mn>2</mn>
+        </msup>
+    </math>
+    <p>MathML was in the spec for years but browsers did not support it consistently. For example according to <a href="https://caniuse.com/mathml">caniuse.com</a> Firefox supported it and Safari had partial and Chrome added it in 2012, then removed it promptly due to being unstable and only more recently in 2023. Because of this, developers could not depend on it working thus they mainly used images of formulas or JavaScript Libraries instead.</p>
+</section>
+
+<section id="vox" aria-label="Vox transmissions">
+    <h2>Vox Transmissions</h2>
+    <p>What it demonstrates: A Web Component that fetches a random fact from an API, checks the response, and shows loading and error states. The button toggles its compact attribute and saves the choice in localStorage.</p>
+    <button type="button" id="vox-mode" hidden>Hide transmission details</button>
+    <vox-transmission></vox-transmission>
+    <noscript>
+        <p>Enable JavaScript to load live data for this widget.</p>
+    </noscript>
+</section>
+
+<section>
+    <h2>SVG</h2>
+    <p>What it demonstrates: Testing drawing an emblem with SVG shapes and text instead of an image file.</p>
+    <svg width="200" height="200" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="80" fill="silver" stroke="gold" stroke-width="4"></circle>
+        <circle cx="100" cy="100" r="55" fill="none" stroke="gold" stroke-width="3"></circle>
+        <text x="100" y="108" fill="gold" font-size="24" text-anchor="middle">
+            WH40K
+        </text>
+    </svg>
+</section>
